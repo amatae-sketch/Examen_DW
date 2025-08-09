@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width,initial-scale=1"/>
+  <title>Tablero de retos</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}">
+</head>
+<body>
+  <header>
+    <h1>Tablero De Retos </h1>
+    <p class="sub">Crea, filtra, actualiza y elimina retos.</p>
+  </header>
+
+  <main>
+    <section class="card">
+      <h2>Nuevo reto</h2>
+      <form id="form-reto">
+        <div class="grid">
+          <label>Título<input name="titulo" required maxlength="120"></label>
+          <label>Categoría<input name="categoria" required maxlength="60" placeholder="salud, educación, negocios..."></label>
+          <label>Dificultad
+            <select name="dificultad" required>
+              <option value="bajo">bajo</option>
+              <option value="medio">medio</option>
+              <option value="alto">alto</option>
+            </select>
+          </label>
+          <label>Estado
+            <select name="estado" required>
+              <option value="pendiente">pendiente</option>
+              <option value="en proceso">en proceso</option>
+              <option value="completado">completado</option>
+            </select>
+          </label>
+        </div>
+        <label>Descripción
+          <textarea name="descripcion" rows="3" maxlength="300" required placeholder="Breve descripción del reto..."></textarea>
+        </label>
+        <button type="submit">Crear reto</button>
+      </form>
+    </section>
+
+    <section class="card">
+      <h2>Filtros</h2>
+      <div class="filters">
+        <select id="f-cat">
+          <option value="">Todas las categorías</option>
+        </select>
+        <select id="f-dif">
+          <option value="">Todas las dificultades</option>
+          <option value="bajo">bajo</option>
+          <option value="medio">medio</option>
+          <option value="alto">alto</option>
+        </select>
+        <button id="btn-filtrar">Aplicar</button>
+        <button id="btn-limpiar" class="ghost">Limpiar</button>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>Retos</h2>
+      <div id="lista" class="list"></div>
+      <p id="vacio" class="muted" style="display:none;">No hay retos aún.</p>
+    </section>
+  </main>
+
+  <footer>
+    <small>Proyecto académico • Flask + SQLite</small>
+  </footer>
+
+  <script src="{{ url_for('static', filename='app.js') }}"></script>
+</body>
+</html>
